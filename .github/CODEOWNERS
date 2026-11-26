@@ -1,0 +1,3 @@
+/apps/overlays/prod/ @ORG/platform-approvers
+/clusters/prod/ @ORG/platform-approvers
+/terraform/environments/prod/ @ORG/platform-approvers

@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: gitops-starter
+  namespace: argocd
+spec:
+  description: Projeto de aplicações GitOps deste repositório
+  sourceRepos:
+    - https://github.com/organizacao/repositorio.git
+  destinations:
+    - namespace: gitops-dev
+      server: https://kubernetes.default.svc
+    - namespace: gitops-prod
+      server: https://kubernetes.default.svc
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Service
+    - group: apps
+      kind: Deployment

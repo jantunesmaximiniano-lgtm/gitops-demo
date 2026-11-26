@@ -1,0 +1,61 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-deployment-standards
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-common-labels
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+      validate:
+        message: "Deployments precisam dos labels name, part-of e environment no pod template."
+        pattern:
+          spec:
+            template:
+              metadata:
+                labels:
+                  app.kubernetes.io/name: "?*"
+                  app.kubernetes.io/part-of: "?*"
+                  environment: "?*"
+    - name: require-container-health-and-resources
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+      validate:
+        message: "Cada container precisa de imagem fixa, probes e requests/limits."
+        foreach:
+          - list: "request.object.spec.template.spec.containers"
+            pattern:
+              image: "*:*"
+              livenessProbe: {}
+              readinessProbe: {}
+              resources:
+                requests:
+                  cpu: "?*"
+                  memory: "?*"
+                limits:
+                  cpu: "?*"
+                  memory: "?*"
+    - name: disallow-latest-image-tag
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+      validate:
+        message: "Imagens com a tag latest não são permitidas."
+        foreach:
+          - list: "request.object.spec.template.spec.containers"
+            deny:
+              conditions:
+                any:
+                  - key: "{{ element.image }}"
+                    operator: EndsWith
+                    value: ":latest"
