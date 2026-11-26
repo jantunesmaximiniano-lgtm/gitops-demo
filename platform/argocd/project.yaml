@@ -6,7 +6,7 @@ metadata:
 spec:
   description: Projeto de aplicações GitOps deste repositório
   sourceRepos:
-    - https://github.com/organizacao/repositorio.git
+    - https://github.com/jantunesmaximiniano-lgtm/gitops-demo.git
   destinations:
     - namespace: gitops-dev
       server: https://kubernetes.default.svc

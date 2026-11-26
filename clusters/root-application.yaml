@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/organizacao/repositorio.git
+    repoURL: https://github.com/jantunesmaximiniano-lgtm/gitops-demo.git
     targetRevision: main
     path: .
   destination:
